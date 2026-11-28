@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sv-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --sv-font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --sv-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Default Accent: Soft Lavender (Light Mode tuned for WCAG contrast) */
+  --sv-accent: #7C5CFA;
+  --sv-accent-secondary: #E070A8;
+  --sv-accent-strong: #5E3FE0;
+  --sv-accent-soft: rgba(124, 92, 250, 0.12);
+  --sv-accent-border: rgba(124, 92, 250, 0.28);
+  --sv-accent-on: #FFFFFF;
+
+  --sv-bg: #F6F6FA;
+  --sv-surface: #FFFFFF;
+  --sv-surface-2: #EFEFF6;
+  --sv-border: rgba(15, 18, 32, 0.08);
+  --sv-text: #121420;
+  --sv-text-muted: #5A6078;
+}
+
+.dark {
+  /* Default Accent: Soft Lavender & Pastel Pink (Dark Mode) */
+  --sv-accent: #C4B5FD;
+  --sv-accent-secondary: #F5A9CB;
+  --sv-accent-strong: #DDD6FE;
+  --sv-accent-soft: rgba(196, 181, 253, 0.14);
+  --sv-accent-border: rgba(196, 181, 253, 0.26);
+  --sv-accent-on: #0E1018;
+
+  --sv-bg: #0B0C12;
+  --sv-surface: #131520;
+  --sv-surface-2: #1A1D2B;
+  --sv-border: rgba(255, 255, 255, 0.08);
+  --sv-text: #F4F4F9;
+  --sv-text-muted: #9BA2BE;
+}
+
+/* Custom Accent Themes */
+[data-accent="pink"] {
+  --sv-accent: #D95F96;
+  --sv-accent-secondary: #8B6EFF;
+  --sv-accent-strong: #BE457C;
+  --sv-accent-soft: rgba(217, 95, 150, 0.12);
+  --sv-accent-border: rgba(217, 95, 150, 0.28);
+  --sv-accent-on: #FFFFFF;
+}
+.dark[data-accent="pink"] {
+  --sv-accent: #F5A9CB;
+  --sv-accent-secondary: #C4B5FD;
+  --sv-accent-strong: #FBCFE8;
+  --sv-accent-soft: rgba(245, 169, 203, 0.14);
+  --sv-accent-border: rgba(245, 169, 203, 0.28);
+  --sv-accent-on: #120E14;
+}
+
+[data-accent="sky"] {
+  --sv-accent: #3B82F6;
+  --sv-accent-secondary: #8B6EFF;
+  --sv-accent-strong: #2563EB;
+  --sv-accent-soft: rgba(59, 130, 246, 0.12);
+  --sv-accent-border: rgba(59, 130, 246, 0.28);
+  --sv-accent-on: #FFFFFF;
+}
+.dark[data-accent="sky"] {
+  --sv-accent: #93C5FD;
+  --sv-accent-secondary: #C4B5FD;
+  --sv-accent-strong: #BFDBFE;
+  --sv-accent-soft: rgba(147, 197, 253, 0.14);
+  --sv-accent-border: rgba(147, 197, 253, 0.28);
+  --sv-accent-on: #0B1220;
+}
+
+[data-accent="mint"] {
+  --sv-accent: #0D9488;
+  --sv-accent-secondary: #7C5CFA;
+  --sv-accent-strong: #0F766E;
+  --sv-accent-soft: rgba(13, 148, 136, 0.12);
+  --sv-accent-border: rgba(13, 148, 136, 0.28);
+  --sv-accent-on: #FFFFFF;
+}
+.dark[data-accent="mint"] {
+  --sv-accent: #8CE0C3;
+  --sv-accent-secondary: #C4B5FD;
+  --sv-accent-strong: #B5F0DC;
+  --sv-accent-soft: rgba(140, 224, 195, 0.14);
+  --sv-accent-border: rgba(140, 224, 195, 0.28);
+  --sv-accent-on: #0B1513;
+}
+
+@layer base {
+  html {
+    font-family: var(--sv-font-sans);
+    background-color: var(--sv-bg);
+    color: var(--sv-text);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--sv-font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--sv-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sv-card {
+  background-color: var(--sv-surface);
+  border: 1px solid var(--sv-border);
+}
+
+.dark .sv-glass {
+  background: rgba(19, 21, 32, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sv-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 18, 32, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
