@@ -1,0 +1,6 @@
+{
+  "name": "STUDYVERSE",
+  "description": "Your Life. Your Goals. Your Universe. — An all-in-one intelligent student life operating system combining academic planning, productivity, calculators, live weather, music, and Mind Space AI wellness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
